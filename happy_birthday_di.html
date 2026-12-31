@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, di ✨</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond, Dancing Script, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           DESIGN TOKENS & BASE THEME
+        =========================================== */
+        :root {
+            --pastel-pink: #FDF2F5;
+            --blush-pink: #F8D3DC;
+            --cream: #FFF9EE;
+            --peach: #FDE0C8;
+            --warm-brown: #4A332D;
+            --soft-brown: #7C5C53;
+            --lavender: #B7A2E0;
+            --lavender-dark: #8E72C9;
+            --lavender-bright: #D4A5E5;
+            --gold: #C9A24B;
+            --gold-light: #F3E5AB;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow: hidden;
+            color: var(--warm-brown);
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            position: relative;
+
+            /* Soft Dreamy Moving Aurora Gradient */
+            background:
+                radial-gradient(at 15% 20%, rgba(250, 218, 221, 0.9) 0px, transparent 55%),
+                radial-gradient(at 85% 18%, rgba(232, 224, 248, 0.95) 0px, transparent 52%),
+                radial-gradient(at 80% 82%, rgba(255, 225, 200, 0.9) 0px, transparent 55%),
+                radial-gradient(at 20% 82%, rgba(255, 248, 231, 0.98) 0px, transparent 52%),
+                linear-gradient(-45deg, #FDF2F5, #FFF9EE, #FADADD, #FFE8D6, #ECE6F8, #FFF5E4);
+            background-size: 320% 320%;
+            animation: auroraFlow 18s ease infinite;
+        }
+
+        @keyframes auroraFlow {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Subtle Tactile Film-Grain Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+            opacity: 0.9;
+        }
+
+        /* Soft Ambient Bokeh Drifting Glow */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: -20%;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 28% 28%, rgba(255, 255, 255, 0.5), transparent 28%),
+                radial-gradient(circle at 74% 68%, rgba(243, 229, 171, 0.32), transparent 26%);
+            animation: bokehDrift 22s ease-in-out infinite alternate;
+        }
+
+        @keyframes bokehDrift {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(3%, -3%) scale(1.06); }
+        }
+
+        .font-editorial { font-family: 'Cormorant Garamond', serif; }
+        .font-script    { font-family: 'Dancing Script', cursive; }
+
+        /* ==========================================
+           FROSTED GLASSMORPHISM KEEPSAKE CARD
+        =========================================== */
+        .glass-card {
+            background: linear-gradient(
+                155deg,
+                rgba(255, 255, 255, 0.80) 0%,
+                rgba(255, 249, 238, 0.72) 55%,
+                rgba(250, 218, 221, 0.52) 100%
+            );
+            border: 1.5px solid rgba(201, 162, 75, 0.58);
+            box-shadow:
+                0 24px 60px rgba(74, 51, 45, 0.09),
+                0 6px 18px rgba(201, 162, 75, 0.09),
+                inset 0 0 0 4px rgba(255, 255, 255, 0.72),
+                inset 0 0 0 5px rgba(201, 162, 75, 0.24);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* ==========================================
+           PAGE TRANSITIONS
+        =========================================== */
+        .page {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1.25rem 4.5rem;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(22px) scale(0.96);
+            transition:
+                opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.7s;
+            z-index: 10;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+            z-index: 20;
+        }
+
+        /* ==========================================
+           LAVENDER & GOLD GLOWING BUTTONS
+        =========================================== */
+        .btn-lavender {
+            background: linear-gradient(135deg, var(--lavender) 0%, var(--lavender-dark) 100%);
+            border: 1.5px solid var(--gold-light);
+            color: #FFFFFF;
+            box-shadow:
+                0 10px 26px rgba(142, 114, 201, 0.34),
+                0 0 0 4px rgba(201, 162, 75, 0.16);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+            position: relative;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .btn-lavender::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.32) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(45deg) translate(-120%, -120%);
+            transition: transform 0.65s ease;
+            pointer-events: none;
+        }
+
+        .btn-lavender:hover::after {
+            transform: rotate(45deg) translate(120%, 120%);
+        }
+
+        .btn-lavender:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow:
+                0 14px 30px rgba(142, 114, 201, 0.42),
+                0 0 0 6px rgba(201, 162, 75, 0.22);
+        }
+
+        .btn-lavender:active {
+            transform: translateY(1px) scale(0.97);
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2.6s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow:
+                    0 10px 26px rgba(142, 114, 201, 0.35),
+                    0 0 0 4px rgba(201, 162, 75, 0.22);
+            }
+            50% {
+                box-shadow:
+                    0 14px 36px rgba(142, 114, 201, 0.50),
+                    0 0 0 11px rgba(201, 162, 75, 0.09);
+            }
+        }
+
+        /* ==========================================
+           PROGRESS DOTS
+        =========================================== */
+        .journey-dots {
+            position: fixed;
+            bottom: 1.4rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            z-index: 40;
+            padding: 0.45rem 0.9rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.52);
+            border: 1px solid rgba(201, 162, 75, 0.32);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .journey-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            background: rgba(124, 92, 83, 0.26);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .journey-dot.active {
+            width: 24px;
+            background: linear-gradient(90deg, var(--lavender-dark), var(--gold));
+            box-shadow: 0 0 10px rgba(201, 162, 75, 0.45);
+        }
+
+        /* ==========================================
+           AMBIENT FLOATING PARTICLES
+        =========================================== */
+        .bg-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 2;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0%   { transform: translateY(108vh) scale(0.75) rotate(0deg); opacity: 0; }
+            15%  { opacity: 0.65; }
+            85%  { opacity: 0.65; }
+            100% { transform: translateY(-12vh) scale(1.1) rotate(360deg); opacity: 0; }
+        }
+
+        /* ==========================================
+           CAKE FLOAT, FLAMES, BLOOM & SMOKE
+        =========================================== */
+        .cake-float {
+            animation: cakeBob 4s ease-in-out infinite;
+        }
+
+        @keyframes cakeBob {
+            0%, 100% { transform: translateY(0px); }
+            50%      { transform: translateY(-6px); }
+        }
+
+        .flame-glow,
+        .frosting-bloom {
+            transform-origin: center center;
+            animation: haloPulse 1.8s infinite alternate ease-in-out;
+            transition: opacity 0.55s ease, transform 0.25s ease;
+        }
+
+        @keyframes haloPulse {
+            0%   { opacity: 0.52; transform: scale(0.94); }
+            50%  { opacity: 0.85; transform: scale(1.08); }
+            100% { opacity: 0.64; transform: scale(1.00); }
+        }
+
+        .flame {
+            transform-origin: center bottom;
+            animation: flameOuter 1.3s infinite ease-in-out;
+            transition: opacity 0.45s ease, transform 0.2s ease;
+        }
+
+        .flame-mid {
+            transform-origin: center bottom;
+            animation: flameMid 0.9s infinite alternate ease-in-out;
+        }
+
+        .flame-core {
+            transform-origin: center bottom;
+            animation: flameCore 0.6s infinite alternate ease-in-out;
+        }
+
+        @keyframes flameOuter {
+            0%   { transform: scale(1, 1) rotate(-2deg) skewX(-1deg); }
+            25%  { transform: scale(0.96, 1.07) rotate(2deg) skewX(2deg); }
+            50%  { transform: scale(1.03, 0.97) rotate(-1deg) skewX(-2deg); }
+            75%  { transform: scale(0.98, 1.06) rotate(2.5deg) skewX(1deg); }
+            100% { transform: scale(1, 1) rotate(-2deg) skewX(-1deg); }
+        }
+
+        @keyframes flameMid {
+            0%   { transform: scale(0.95, 1.05) rotate(1deg); }
+            50%  { transform: scale(1.05, 0.95) rotate(-1.5deg); }
+            100% { transform: scale(0.97, 1.06) rotate(2deg); }
+        }
+
+        @keyframes flameCore {
+            0%   { transform: scale(0.92, 0.96); opacity: 0.88; }
+            100% { transform: scale(1.08, 1.08); opacity: 1; }
+        }
+
+        /* Wind bending when holding down */
+        .blowing .flame {
+            animation: windBlow 0.12s infinite alternate ease-in-out !important;
+        }
+
+        .blowing .flame-glow {
+            opacity: 0.35 !important;
+            transform: translateX(9px) scale(0.84);
+        }
+
+        @keyframes windBlow {
+            0%   { transform: skewX(30deg) scaleY(0.75) scaleX(1.12); }
+            100% { transform: skewX(44deg) scaleY(0.52) scaleX(1.30); }
+        }
+
+        /* Extinguished state */
+        .extinguished .flame,
+        .extinguished .flame-glow,
+        .extinguished .frosting-bloom {
+            opacity: 0 !important;
+            transform: scale(0) !important;
+            pointer-events: none;
+        }
+
+        /* Smoke puffs */
+        .smoke {
+            opacity: 0;
+            transform-origin: center bottom;
+        }
+
+        .extinguished .smoke-1 {
+            animation: smokeRise 2.2s ease-out forwards;
+        }
+        .extinguished .smoke-2 {
+            animation: smokeRise 2.5s ease-out 0.18s forwards;
+        }
+
+        @keyframes smokeRise {
+            0%   { opacity: 0.72; transform: translateY(0) scale(0.6); }
+            50%  { opacity: 0.45; transform: translateY(-28px) translateX(7px) scale(1.45); }
+            100% { opacity: 0; transform: translateY(-64px) translateX(-6px) scale(2.3); }
+        }
+
+        /* Wish Glow Text */
+        .wish-glow {
+            animation: wishPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes wishPulse {
+            0%, 100% { text-shadow: 0 0 10px rgba(201, 162, 75, 0.25); }
+            50%      { text-shadow: 0 0 24px rgba(201, 162, 75, 0.60), 0 0 8px rgba(183, 162, 224, 0.40); }
+        }
+
+        /* Progress Bar Track */
+        .progress-track {
+            background: rgba(201, 162, 75, 0.18);
+            border: 1px solid rgba(201, 162, 75, 0.38);
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--lavender), var(--lavender-bright), var(--gold));
+            width: 0%;
+            transition: width 0.04s linear;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Floating Sparkles & Hearts -->
+    <div id="bg-particles" aria-hidden="true"></div>
+
+    <!-- Confetti Overlay Canvas -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- ==========================================
+         PAGE 1: MINIMAL INVITING "PRESS" CARD
+    =========================================== -->
+    <main id="page-1" class="page active">
+        <div class="glass-card w-full max-w-xs sm:max-w-sm rounded-[2.25rem] px-8 py-14 flex flex-col items-center text-center space-y-7">
+            <span class="text-[#C9A24B] text-3xl opacity-90 animate-pulse">✦</span>
+            <button id="btn-press" type="button" class="btn-lavender pulse-glow px-14 py-4 rounded-full text-2xl sm:text-3xl font-editorial font-semibold tracking-[0.16em] cursor-pointer">
+                Press
+            </button>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         PAGE 2: "HAPPY BIRTHDAY DI"
+    =========================================== -->
+    <section id="page-2" class="page">
+        <div class="w-full max-w-md flex flex-col items-center text-center space-y-7">
+            <div class="glass-card w-full rounded-[2.25rem] px-8 py-14 flex flex-col items-center space-y-5">
+                <span class="text-2xl text-[#C9A24B] opacity-90">✦</span>
+                <h1 class="font-editorial italic font-semibold text-5xl sm:text-6xl text-[#4A332D] leading-[1.12] tracking-tight drop-shadow-sm">
+                    Happy Birthday di
+                </h1>
+                <div class="w-28 h-[1.5px] bg-gradient-to-r from-transparent via-[#C9A24B] to-transparent opacity-75"></div>
+                <span class="text-lg tracking-[0.45em] pl-[0.45em] opacity-90">🌸 ✨ 💖</span>
+            </div>
+
+            <button id="btn-to-cake" type="button" class="btn-lavender px-11 py-3.5 rounded-full text-base sm:text-lg font-semibold tracking-wider cursor-pointer">
+                Continue →
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 3: INTERACTIVE BIRTHDAY CAKE
+    =========================================== -->
+    <section id="page-3" class="page">
+        <div class="glass-card w-full max-w-md rounded-[2.25rem] px-6 sm:px-8 py-8 flex flex-col items-center text-center space-y-4">
+
+            <h2 id="cake-heading" class="font-script text-4xl sm:text-[2.75rem] text-[#4A332D] leading-tight transition-all duration-500">
+                Blow up the candles di
+            </h2>
+
+            <!-- Interactive SVG Birthday Cake -->
+            <div id="cake-touch-area" class="cake-float relative w-full max-w-[300px] flex items-center justify-center cursor-pointer touch-none py-1" role="button" aria-label="Hold down to blow out the candles">
+                <svg id="cake-svg" viewBox="0 0 320 260" class="w-full h-auto drop-shadow-xl transition-transform duration-200 active:scale-[0.98]">
+                    <defs>
+                        <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FFE082" stop-opacity="0.8"/>
+                            <stop offset="55%" stop-color="#FFB74D" stop-opacity="0.28"/>
+                            <stop offset="100%" stop-color="#FFD54F" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="cakeBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#FADADD"/>
+                            <stop offset="50%" stop-color="#FFF2F5"/>
+                            <stop offset="100%" stop-color="#F7C6D9"/>
+                        </linearGradient>
+                        <linearGradient id="cakeTop" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#FFE4CC"/>
+                            <stop offset="50%" stop-color="#FFF8E7"/>
+                            <stop offset="100%" stop-color="#FFDAB9"/>
+                        </linearGradient>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#F3E5AB"/>
+                            <stop offset="50%" stop-color="#C9A24B"/>
+                            <stop offset="100%" stop-color="#A68232"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Plate Shadow -->
+                    <ellipse cx="160" cy="240" rx="128" ry="11" fill="#7C5C53" opacity="0.18"/>
+                    <!-- Gold-Rimmed Cake Plate -->
+                    <ellipse cx="160" cy="230" rx="124" ry="17" fill="#FFFFFF" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                    <ellipse cx="160" cy="227" rx="110" ry="11" fill="#FFF9EE" opacity="0.85"/>
+
+                    <!-- Bottom Cake Tier -->
+                    <path d="M55 162 L55 218 C55 228 265 228 265 218 L265 162 Z" fill="url(#cakeBottom)"/>
+                    <path d="M55 216 C55 226 265 226 265 216" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+                    <!-- Cream Frosting Drips -->
+                    <path d="M55 162 C55 150 265 150 265 162 C265 178 248 186 240 172 C232 162 224 192 212 182 C200 172 192 194 178 180 C166 168 154 196 140 182 C128 170 116 190 104 178 C92 166 80 186 68 174 C60 166 55 172 55 162 Z" fill="#FFF9EE"/>
+                    <!-- Pearls -->
+                    <circle cx="80" cy="200" r="3" fill="url(#goldGrad)"/>
+                    <circle cx="112" cy="205" r="3" fill="#B7A2E0"/>
+                    <circle cx="144" cy="207" r="3" fill="url(#goldGrad)"/>
+                    <circle cx="176" cy="207" r="3" fill="#B7A2E0"/>
+                    <circle cx="208" cy="205" r="3" fill="url(#goldGrad)"/>
+                    <circle cx="240" cy="200" r="3" fill="#B7A2E0"/>
+
+                    <!-- Top Cake Tier -->
+                    <path d="M88 106 L88 158 C88 166 232 166 232 158 L232 106 Z" fill="url(#cakeTop)"/>
+                    <path d="M88 106 C88 94 232 94 232 106 C232 118 218 128 210 116 C202 108 192 132 180 120 C168 110 156 130 144 120 C132 110 120 128 110 118 C100 108 92 120 88 106 Z" fill="#FADADD"/>
+                    <!-- Top Surface -->
+                    <ellipse cx="160" cy="106" rx="72" ry="15" fill="#FFF5F7" stroke="url(#goldGrad)" stroke-width="1.5"/>
+                    <!-- Warm Candlelight Bloom Cast on Frosting -->
+                    <ellipse class="frosting-bloom" cx="160" cy="105" rx="60" ry="11" fill="#FFE082" opacity="0.34"/>
+                    <!-- Piping Rosettes -->
+                    <circle cx="102" cy="108" r="5" fill="#FFF9EE"/>
+                    <circle cx="122" cy="116" r="5" fill="#FFF9EE"/>
+                    <circle cx="160" cy="120" r="5" fill="#FFF9EE"/>
+                    <circle cx="198" cy="116" r="5" fill="#FFF9EE"/>
+                    <circle cx="218" cy="108" r="5" fill="#FFF9EE"/>
+
+                    <!-- Candle 1 (Left - Lavender) -->
+                    <g>
+                        <rect x="118" y="64" width="12" height="42" rx="4" fill="#B7A2E0"/>
+                        <path d="M118 76 L130 72 M118 88 L130 84 M118 100 L130 96" stroke="#FFFFFF" stroke-width="2" opacity="0.72"/>
+                        <line x1="124" y1="64" x2="124" y2="57" stroke="#4A332D" stroke-width="2" stroke-linecap="round"/>
+                        <circle class="smoke smoke-1" cx="124" cy="52" r="5.5" fill="#D8D2CE"/>
+                        <circle class="smoke smoke-2" cx="127" cy="48" r="4" fill="#EAE4E0"/>
+                        <circle class="flame-glow" cx="124" cy="45" r="22" fill="url(#flameGlow)"/>
+                        <g class="flame">
+                            <path d="M124 28 C132 41 133 52 124 57 C115 52 116 41 124 28 Z" fill="#FF8F00"/>
+                            <path class="flame-mid" d="M124 35 C129 44 129 52 124 56 C119 52 119 44 124 35 Z" fill="#FFD54F"/>
+                            <path class="flame-core" d="M124 44 C126.5 49 126.5 53 124 55 C121.5 53 121.5 49 124 44 Z" fill="#FFFFFF"/>
+                        </g>
+                    </g>
+
+                    <!-- Candle 2 (Center - Tall Gold/Cream) -->
+                    <g>
+                        <rect x="154" y="52" width="12" height="54" rx="4" fill="#F3E5AB" stroke="#C9A24B" stroke-width="1"/>
+                        <path d="M154 64 L166 60 M154 76 L166 72 M154 88 L166 84" stroke="#C9A24B" stroke-width="2" opacity="0.6"/>
+                        <line x1="160" y1="52" x2="160" y2="45" stroke="#4A332D" stroke-width="2" stroke-linecap="round"/>
+                        <circle class="smoke smoke-1" cx="160" cy="40" r="6.5" fill="#D8D2CE"/>
+                        <circle class="smoke smoke-2" cx="157" cy="36" r="4.5" fill="#EAE4E0"/>
+                        <circle class="flame-glow" cx="160" cy="34" r="26" fill="url(#flameGlow)"/>
+                        <g class="flame">
+                            <path d="M160 15 C169 30 170 40 160 45 C150 40 151 30 160 15 Z" fill="#FF8F00"/>
+                            <path class="flame-mid" d="M160 23 C166 33 166 40 160 44 C154 40 154 33 160 23 Z" fill="#FFD54F"/>
+                            <path class="flame-core" d="M160 32 C163 38 163 42 160 44 C157 42 157 38 160 32 Z" fill="#FFFFFF"/>
+                        </g>
+                    </g>
+
+                    <!-- Candle 3 (Right - Peach/Pink) -->
+                    <g>
+                        <rect x="190" y="64" width="12" height="42" rx="4" fill="#FFDAB9"/>
+                        <path d="M190 76 L202 72 M190 88 L202 84 M190 100 L202 96" stroke="#FFFFFF" stroke-width="2" opacity="0.72"/>
+                        <line x1="196" y1="64" x2="196" y2="57" stroke="#4A332D" stroke-width="2" stroke-linecap="round"/>
+                        <circle class="smoke smoke-1" cx="196" cy="52" r="5.5" fill="#D8D2CE"/>
+                        <circle class="smoke smoke-2" cx="193" cy="48" r="4" fill="#EAE4E0"/>
+                        <circle class="flame-glow" cx="196" cy="45" r="22" fill="url(#flameGlow)"/>
+                        <g class="flame">
+                            <path d="M196 28 C204 41 205 52 196 57 C187 52 188 41 196 28 Z" fill="#FF8F00"/>
+                            <path class="flame-mid" d="M196 35 C201 44 201 52 196 56 C191 52 191 44 196 35 Z" fill="#FFD54F"/>
+                            <path class="flame-core" d="M196 44 C198.5 49 198.5 53 196 55 C193.5 53 193.5 49 196 44 Z" fill="#FFFFFF"/>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Hold Controls -->
+            <div id="blow-controls" class="w-full flex flex-col items-center space-y-3.5 pt-1">
+                <p class="text-[#7C5C53] text-sm sm:text-base font-medium tracking-wide">
+                    Hold the button or the cake to blow
+                </p>
+                <div class="w-60 h-2.5 rounded-full progress-track overflow-hidden shadow-inner">
+                    <div id="blow-progress" class="h-full progress-fill rounded-full"></div>
+                </div>
+                <button id="btn-hold" type="button" class="btn-lavender px-8 py-3 rounded-full text-base sm:text-lg font-semibold tracking-wide cursor-pointer touch-none">
+                    Hold to blow 🌬️
+                </button>
+            </div>
+
+            <!-- Post-Blow Reveal -->
+            <div id="post-blow-controls" class="hidden w-full flex-col items-center space-y-4 pt-2">
+                <p class="font-script text-4xl text-[#4A332D] wish-glow">Make the wish ✨</p>
+                <button id="btn-next" type="button" class="btn-lavender px-9 py-3.5 rounded-full text-base sm:text-lg font-semibold tracking-wide cursor-pointer">
+                    See your message →
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 4: FINAL HEARTFELT MESSAGE
+    =========================================== -->
+    <section id="page-4" class="page">
+        <div class="w-full max-w-lg flex flex-col items-center text-center space-y-7">
+            <div class="glass-card w-full rounded-[2.25rem] px-8 py-12 sm:px-12 sm:py-14 flex flex-col items-center space-y-7">
+                <span class="text-2xl text-[#C9A24B] opacity-90">✦</span>
+
+                <p class="font-editorial italic text-[1.7rem] sm:text-[2.1rem] leading-[1.45] text-[#4A332D] font-medium tracking-[0.01em]">
+                    You are the best di. Happy Birthday. May God bless you with all of the blessings he had.
+                </p>
+
+                <div class="w-28 h-[1.5px] bg-gradient-to-r from-transparent via-[#C9A24B] to-transparent opacity-75"></div>
+
+                <span class="text-lg tracking-[0.4em] pl-[0.4em] opacity-90">🌸 💖 ✨</span>
+            </div>
+
+            <button id="btn-replay" type="button" class="px-7 py-2.5 rounded-full text-sm font-semibold tracking-wider text-[#7C5C53] bg-white/65 border border-[#C9A24B]/45 hover:bg-white hover:text-[#4A332D] transition-all shadow-sm cursor-pointer">
+                Replay ✨
+            </button>
+        </div>
+    </section>
+
+    <!-- Floating Progress Dots (1–4) -->
+    <nav class="journey-dots" aria-label="Birthday card progress">
+        <span class="journey-dot active"></span>
+        <span class="journey-dot"></span>
+        <span class="journey-dot"></span>
+        <span class="journey-dot"></span>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ==========================================
+               1. DECLARE ALL DOM REFERENCES FIRST
+            =========================================== */
+            const page1 = document.getElementById('page-1');
+            const page2 = document.getElementById('page-2');
+            const page3 = document.getElementById('page-3');
+            const page4 = document.getElementById('page-4');
+            const pages = [page1, page2, page3, page4];
+            const journeyDots = document.querySelectorAll('.journey-dot');
+
+            const btnPress = document.getElementById('btn-press');
+            const btnToCake = document.getElementById('btn-to-cake');
+            const btnHold = document.getElementById('btn-hold');
+            const btnNext = document.getElementById('btn-next');
+            const btnReplay = document.getElementById('btn-replay');
+
+            const bgParticles = document.getElementById('bg-particles');
+            const cakeSvg = document.getElementById('cake-svg');
+            const cakeTouchArea = document.getElementById('cake-touch-area');
+            const cakeHeading = document.getElementById('cake-heading');
+            const blowProgress = document.getElementById('blow-progress');
+            const blowControls = document.getElementById('blow-controls');
+            const postBlowControls = document.getElementById('post-blow-controls');
+
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+
+            /* ==========================================
+               2. STATE VARIABLES
+            =========================================== */
+            const HOLD_DURATION = 1500; // ~1.5 seconds to blow out
+            let holdStartTime = null;
+            let holdInterval = null;
+            let isExtinguished = false;
+            let autoAdvanceTimeout = null;
+            let confettiParticles = [];
+            let animationFrameId = null;
+
+            /* ==========================================
+               3. AMBIENT BACKGROUND PARTICLES
+            =========================================== */
+            function createBackgroundParticles() {
+                const symbols = ['✨', '♥', '✿', '•', '✧'];
+                const colors = ['#C9A24B', '#B7A2E0', '#F48FB1', '#FFDAB9', '#D4A5E5'];
+                const count = 20;
+
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('div');
+                    el.className = 'bg-particle';
+                    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.fontSize = (Math.random() * 13 + 10) + 'px';
+                    el.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    el.style.animationDuration = (Math.random() * 10 + 11) + 's';
+                    el.style.animationDelay = (Math.random() * 10) + 's';
+                    bgParticles.appendChild(el);
+                }
+            }
+
+            /* ==========================================
+               4. PAGE NAVIGATION
+            =========================================== */
+            function showPage(targetPage) {
+                const activeIndex = pages.indexOf(targetPage);
+                pages.forEach((p) => p.classList.remove('active'));
+                targetPage.classList.add('active');
+                journeyDots.forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx === activeIndex);
+                });
+            }
+
+            /* ==========================================
+               5. CONFETTI ENGINE
+            =========================================== */
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            function launchConfetti(count = 120) {
+                const colors = ['#FADADD', '#B7A2E0', '#FFDAB9', '#C9A24B', '#D4A5E5', '#FFFFFF', '#F48FB1'];
+                for (let i = 0; i < count; i++) {
+                    confettiParticles.push({
+                        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+                        y: canvas.height / 2 + (Math.random() - 0.5) * 70,
+                        vx: (Math.random() - 0.5) * 14,
+                        vy: (Math.random() - 1) * 14 - 4,
+                        size: Math.random() * 8 + 4,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        rotation: Math.random() * 360,
+                        rotationSpeed: (Math.random() - 0.5) * 10,
+                        gravity: 0.25,
+                        opacity: 1,
+                        shape: Math.random() > 0.45 ? 'rect' : 'circle'
+                    });
+                }
+                if (!animationFrameId) {
+                    animateConfetti();
+                }
+            }
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                    const p = confettiParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.vx *= 0.99;
+                    p.rotation += p.rotationSpeed;
+                    p.opacity -= 0.008;
+
+                    if (p.opacity <= 0 || p.y > canvas.height + 24) {
+                        confettiParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = p.opacity;
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+
+                    if (p.shape === 'rect') {
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.58);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    ctx.restore();
+                }
+
+                if (confettiParticles.length > 0) {
+                    animationFrameId = requestAnimationFrame(animateConfetti);
+                } else {
+                    animationFrameId = null;
+                }
+            }
+
+            /* ==========================================
+               6. HOLD-TO-BLOW LOGIC
+            =========================================== */
+            function startBlowing(e) {
+                if (isExtinguished) return;
+                if (e && e.cancelable) e.preventDefault();
+
+                cakeSvg.classList.add('blowing');
+                holdStartTime = Date.now();
+
+                clearInterval(holdInterval);
+                holdInterval = setInterval(() => {
+                    const elapsed = Date.now() - holdStartTime;
+                    const progress = Math.min((elapsed / HOLD_DURATION) * 100, 100);
+                    blowProgress.style.width = progress + '%';
+
+                    if (elapsed >= HOLD_DURATION) {
+                        completeBlowOut();
+                    }
+                }, 25);
+            }
+
+            function stopBlowing() {
+                if (isExtinguished) return;
+                cakeSvg.classList.remove('blowing');
+                clearInterval(holdInterval);
+                blowProgress.style.width = '0%';
+            }
+
+            function completeBlowOut() {
+                isExtinguished = true;
+                clearInterval(holdInterval);
+                blowProgress.style.width = '100%';
+
+                cakeSvg.classList.remove('blowing');
+                cakeSvg.classList.add('extinguished');
+
+                launchConfetti(140);
+
+                cakeHeading.textContent = 'Make the wish ✨';
+                blowControls.classList.add('hidden');
+                postBlowControls.classList.remove('hidden');
+                postBlowControls.classList.add('flex');
+
+                clearTimeout(autoAdvanceTimeout);
+                autoAdvanceTimeout = setTimeout(() => {
+                    if (page3.classList.contains('active')) {
+                        showPage(page4);
+                        launchConfetti(70);
+                    }
+                }, 4800);
+            }
+
+            function resetCakeState() {
+                isExtinguished = false;
+                clearInterval(holdInterval);
+                clearTimeout(autoAdvanceTimeout);
+                cakeSvg.classList.remove('blowing', 'extinguished');
+                blowProgress.style.width = '0%';
+                cakeHeading.textContent = 'Blow up the candles di';
+                blowControls.classList.remove('hidden');
+                postBlowControls.classList.add('hidden');
+                postBlowControls.classList.remove('flex');
+            }
+
+            /* ==========================================
+               7. ATTACH ALL EVENT LISTENERS
+            =========================================== */
+            btnPress.addEventListener('click', () => {
+                showPage(page2);
+            });
+
+            btnToCake.addEventListener('click', () => {
+                showPage(page3);
+            });
+
+            btnNext.addEventListener('click', () => {
+                clearTimeout(autoAdvanceTimeout);
+                showPage(page4);
+                launchConfetti(80);
+            });
+
+            btnReplay.addEventListener('click', () => {
+                resetCakeState();
+                showPage(page1);
+            });
+
+            [cakeTouchArea, btnHold].forEach((el) => {
+                el.addEventListener('pointerdown', startBlowing);
+                el.addEventListener('pointerup', stopBlowing);
+                el.addEventListener('pointerleave', stopBlowing);
+                el.addEventListener('pointercancel', stopBlowing);
+            });
+
+            // Start ambient sparkles
+            createBackgroundParticles();
+        });
+    </script>
+</body>
+</html>
